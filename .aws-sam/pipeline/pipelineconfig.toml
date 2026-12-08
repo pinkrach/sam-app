@@ -1,0 +1,24 @@
+version = 0.1
+
+[default.pipeline_bootstrap.parameters]
+oidc_provider_url = "https://token.actions.githubusercontent.com"
+oidc_client_id = "sts.amazonaws.com"
+github_org = "pinkrach"
+github_repo = "sam-app"
+deployment_branch = "main"
+oidc_provider = "github-actions"
+permissions_provider = "OpenID Connect (OIDC)"
+
+[dev.pipeline_bootstrap.parameters]
+pipeline_execution_role = "arn:aws:iam::522161233858:role/aws-sam-cli-managed-dev-pipel-PipelineExecutionRole-KMDxOxYufrwY"
+cloudformation_execution_role = "arn:aws:iam::522161233858:role/aws-sam-cli-managed-dev-p-CloudFormationExecutionRo-6jT4ftF4Pzdw"
+artifacts_bucket = "aws-sam-cli-managed-dev-pipeline-r-artifactsbucket-7nss5zgd5ed9"
+image_repository = ""
+region = "us-east-1"
+
+[prod.pipeline_bootstrap.parameters]
+pipeline_execution_role = "arn:aws:iam::522161233858:role/aws-sam-cli-managed-prod-pipe-PipelineExecutionRole-qA6w9nbiArFd"
+cloudformation_execution_role = "arn:aws:iam::522161233858:role/aws-sam-cli-managed-prod--CloudFormationExecutionRo-ehytP5WnJfbh"
+artifacts_bucket = "aws-sam-cli-managed-prod-pipeline--artifactsbucket-avz8rfpv70gs"
+image_repository = ""
+region = "us-east-1"
